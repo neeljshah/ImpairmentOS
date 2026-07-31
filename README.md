@@ -2,9 +2,9 @@
 
 **When a fire suppression system goes offline, the paperwork decides the lawsuit.**
 
-ImpairmentOS is an impairment management system for fire protection contractors. It enforces jurisdiction-specific compliance rules through a state machine — so the only way to close an impairment is the compliant way. The audit-ready documentation is a byproduct of doing the work, not an afterthought reconstructed months later.
+ImpairmentOS is an impairment management system for fire protection contractors. It enforces jurisdiction-specific compliance rules through a state machine -- so the only way to close an impairment is the compliant way. The audit-ready documentation is a byproduct of doing the work, not an afterthought reconstructed months later.
 
-![Dashboard — real-time compliance status across all managed properties](docs/dashboard.png)
+![Dashboard -- real-time compliance status across all managed properties](docs/dashboard.png)
 
 ---
 
@@ -16,15 +16,15 @@ A fire protection contractor manages dozens of properties across multiple jurisd
 - **Wessex** only requires notification after 4 hours
 - **Dunmoor** requires notification within 30 minutes
 
-A technician who knows the Wessex rules might skip the AHJ call on a Hartwell job — and nobody catches it until a fire marshal, insurance carrier, or attorney demands documentation that doesn't exist.
+A technician who knows the Wessex rules might skip the AHJ call on a Hartwell job -- and nobody catches it until a fire marshal, insurance carrier, or attorney demands documentation that doesn't exist.
 
 That's what happened at Cedar Heights. A frozen pipe was repaired in under 6 hours. The technician did good work. But because the AHJ was never notified (he applied the wrong jurisdiction's threshold) and the main drain test was never formally recorded, the contractor faced litigation 116 days later when four different parties demanded records.
 
 ## The Solution
 
-ImpairmentOS makes it impossible to close an impairment without satisfying every jurisdiction-specific requirement. It doesn't warn — it **blocks**.
+ImpairmentOS makes it impossible to close an impairment without satisfying every jurisdiction-specific requirement. It doesn't warn -- it **blocks**.
 
-![State machine enforcement — closure blocked until all violations are resolved](docs/blocked.png)
+![State machine enforcement -- closure blocked until all violations are resolved](docs/blocked.png)
 
 ### How It Works
 
@@ -62,7 +62,7 @@ The state machine checks three things before allowing closure:
 | Guard | Condition | Source |
 |-------|-----------|--------|
 | **AHJ Notification** | Required if jurisdiction mandates it and duration exceeds threshold (0h for Hartwell, 4h for Wessex) | Local fire code |
-| **Main Drain Test** | Required if impairment exceeded 4 hours — static and residual PSI must be recorded | NFPA 25 §13.2.5 |
+| **Main Drain Test** | Required if impairment exceeded 4 hours -- static and residual PSI must be recorded | NFPA 25 §13.2.5 |
 | **Fire Watch End** | If a fire watch was started, the end time must be recorded before closure | Operational completeness |
 
 These aren't warnings in a UI. They're `ValueError` exceptions raised by the state machine before any database write occurs.
@@ -77,23 +77,23 @@ Real-time view of all active impairments with compliance status, live elapsed ti
 
 ### Compliance Enforcement
 
-The BLOCKED badge isn't cosmetic. When an impairment has unresolved violations, the state machine physically prevents the transition to `closed`. The UI shows exactly what's missing and how to fix it — with specific code references (e.g., "Hartwell Fire Code §17-4.7").
+The BLOCKED badge isn't cosmetic. When an impairment has unresolved violations, the state machine physically prevents the transition to `closed`. The UI shows exactly what's missing and how to fix it -- with specific code references (e.g., "Hartwell Fire Code §17-4.7").
 
 ### Jurisdiction Rules Engine
 
-Each property is linked to a jurisdiction with its own rules: NFPA 25 edition, AHJ contact information, notification thresholds, and drain test requirements. The system adapts to the property — the technician doesn't have to remember which rules apply where.
+Each property is linked to a jurisdiction with its own rules: NFPA 25 edition, AHJ contact information, notification thresholds, and drain test requirements. The system adapts to the property -- the technician doesn't have to remember which rules apply where.
 
 ### Impairment Packet
 
 When an impairment is closed, the system generates a structured audit document with a timestamped timeline, compliance checklist, and immutable event log. This is the document that answers every demand from property owners, fire marshals, insurance carriers, and attorneys.
 
-![Impairment Packet — audit-ready documentation generated on closure](docs/packet.png)
+![Impairment Packet -- audit-ready documentation generated on closure](docs/packet.png)
 
 ### Property Portfolio
 
 Compliance status across all managed properties at a glance. Red (violations), amber (active impairments), green (compliant). Drill into any property to see its impairment history or export records.
 
-![Properties — portfolio-wide compliance overview](docs/properties.png)
+![Properties -- portfolio-wide compliance overview](docs/properties.png)
 
 ### Records Export
 
@@ -107,7 +107,7 @@ Field deficiencies tied to specific properties and systems, with severity levels
 
 A 6-step guided walkthrough recreating the Cedar Heights scenario: from the field notebook that missed the violations, through the state machine that catches them, to the audit packet that proves compliance.
 
-![Walkthrough — guided Cedar Heights scenario](docs/walkthrough.png)
+![Walkthrough -- guided Cedar Heights scenario](docs/walkthrough.png)
 
 ---
 
@@ -115,7 +115,7 @@ A 6-step guided walkthrough recreating the Cedar Heights scenario: from the fiel
 
 **[Try ImpairmentOS →](https://impairmentos-production.up.railway.app)**
 
-No install required. The demo ships with pre-loaded data — start with the Cedar Heights scenario on the dashboard.
+No install required. The demo ships with pre-loaded data -- start with the Cedar Heights scenario on the dashboard.
 
 ---
 
@@ -123,12 +123,12 @@ No install required. The demo ships with pre-loaded data — start with the Ceda
 
 **Prerequisites:** Python 3.11+, Node.js 18+
 
-**Option 1 — Windows one-click:**
+**Option 1 -- Windows one-click:**
 ```
 start.bat
 ```
 
-**Option 2 — Manual:**
+**Option 2 -- Manual:**
 
 ```bash
 # Backend (port 8000)
@@ -145,7 +145,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` — the database seeds automatically on first backend start.
+Open `http://localhost:5173` -- the database seeds automatically on first backend start.
 
 **API docs:** `http://localhost:8000/docs`
 
@@ -157,12 +157,12 @@ Open `http://localhost:5173` — the database seeds automatically on first backe
 
 The app ships with a pre-loaded scenario based on the Cedar Heights case:
 
-1. **Dashboard** — Cedar Heights shows a red BLOCKED badge with 2 violations. Dunmoor shows an active, compliant fire watch.
-2. **Enforcement** — Click "Take Action" on Cedar Heights → navigate to Close → see the state machine block closure with a violation list.
-3. **Fix it** — Record AHJ notification + main drain test PSI → closure succeeds → Impairment Packet generated.
-4. **Export Records** — Select Cedar Heights + 3-year range → structured document for all demanding parties.
-5. **Properties** — portfolio compliance status across all 4 properties.
-6. **Cedar Heights Demo** — 6-step guided walkthrough from field notebook to audit packet.
+1. **Dashboard** -- Cedar Heights shows a red BLOCKED badge with 2 violations. Dunmoor shows an active, compliant fire watch.
+2. **Enforcement** -- Click "Take Action" on Cedar Heights → navigate to Close → see the state machine block closure with a violation list.
+3. **Fix it** -- Record AHJ notification + main drain test PSI → closure succeeds → Impairment Packet generated.
+4. **Export Records** -- Select Cedar Heights + 3-year range → structured document for all demanding parties.
+5. **Properties** -- portfolio compliance status across all 4 properties.
+6. **Cedar Heights Demo** -- 6-step guided walkthrough from field notebook to audit packet.
 
 ---
 
@@ -197,8 +197,8 @@ flowchart TB
 
 **Key design decisions:**
 - State transitions are validated server-side by `ImpairmentStateMachine` before any database write
-- The Impairment Packet is generated on-demand from the event log — it cannot be edited after the fact
-- Jurisdiction rules are stored in the database, not hardcoded — adding a new jurisdiction is a data operation
+- The Impairment Packet is generated on-demand from the event log -- it cannot be edited after the fact
+- Jurisdiction rules are stored in the database, not hardcoded -- adding a new jurisdiction is a data operation
 - Every action is recorded in an append-only event log with timestamps and performer identity
 
 ## Tech Stack
