@@ -113,7 +113,7 @@ A 6-step guided walkthrough recreating the Cedar Heights scenario: from the fiel
 
 ## Live Demo
 
-**[Try ImpairmentOS →](https://impairmentos-production.up.railway.app)**
+Live demo currently offline (the Railway deployment was retired); run locally with the steps below.
 
 No install required. The demo ships with pre-loaded data -- start with the Cedar Heights scenario on the dashboard.
 
